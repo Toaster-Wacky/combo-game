@@ -10,32 +10,32 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#0b1220;--panel:#151f33;--panel2:#1b2740;--line:#2a3852;--txt:#e8eefb;
-      --mut:#93a4bf;--a1:#38bdf8;--a2:#a855f7;--ok:#34d399;--bad:#f87171;--gold:#fbbf24}
+ --mut:#93a4bf;--a1:#38bdf8;--a2:#a855f7;--ok:#34d399;--bad:#f87171;--gold:#fbbf24}
 body{font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;line-height:1.55;
-  background-image:radial-gradient(900px 520px at 10% -8%,var(--a1),transparent 60%),
-                   radial-gradient(760px 440px at 108% 0%,var(--a2),transparent 58%);
-  background-attachment:fixed}
+ background-image:radial-gradient(900px 520px at 10% -8%,var(--a1),transparent 60%),
+ radial-gradient(760px 440px at 108% 0%,var(--a2),transparent 58%);
+ background-attachment:fixed}
 body::before{content:'';position:fixed;inset:0;background:rgba(11,18,32,.84);z-index:-1}
 .wrap{max-width:1500px;margin:0 auto;padding:18px 20px 60px}
 h1{font-family:'Space Grotesk','Sarabun',sans-serif;font-size:clamp(21px,2.6vw,32px);
-  background:linear-gradient(120deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;margin-bottom:4px}
+ background:linear-gradient(120deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;
+ -webkit-text-fill-color:transparent;margin-bottom:4px}
 .sub{color:var(--mut);font-size:14px;margin-bottom:16px}
 
 .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;background:var(--panel);
-  border:1px solid var(--line);border-radius:15px;padding:13px 15px;margin-bottom:16px}
+ border:1px solid var(--line);border-radius:15px;padding:13px 15px;margin-bottom:16px}
 .fld{display:flex;flex-direction:column;gap:5px}
 .fld label{font-size:11px;color:var(--mut);font-weight:600}
 .fld input,.fld select{background:var(--panel2);border:1px solid #44546f;color:var(--txt);border-radius:10px;
-  padding:9px 11px;font-family:'Sarabun',sans-serif;font-size:14px;min-height:42px;outline:none}
+ padding:9px 11px;font-family:'Sarabun',sans-serif;font-size:14px;min-height:42px;outline:none}
 .fld input:focus,.fld select:focus{border-color:var(--a1)}
 button{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border:0;border-radius:11px;
-  padding:11px 18px;font-family:'Sarabun',sans-serif;font-size:14px;font-weight:700;cursor:pointer;min-height:42px}
+ padding:11px 18px;font-family:'Sarabun',sans-serif;font-size:14px;font-weight:700;cursor:pointer;min-height:42px}
 button.ghost{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--mut)}
 button:active{transform:scale(.97)}
 button.warn{background:rgba(244,63,94,.14);border:1px solid rgba(244,63,94,.55);color:#fda4af}
 .cutinfo{display:none;align-self:center;font-size:12px;padding:6px 12px;border-radius:999px;
-  background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.45);color:#fcd34d}
+ background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.45);color:#fcd34d}
 .cutinfo.on{display:block}
 .status{margin-left:auto;font-size:12.5px;color:var(--mut);align-self:center;text-align:right}
 
@@ -72,83 +72,175 @@ td.num{font-family:'Space Grotesk',sans-serif;font-weight:700;white-space:nowrap
 .prog>i{display:block;height:100%;background:linear-gradient(90deg,var(--a1),var(--a2))}
 .empty{text-align:center;color:var(--mut);padding:34px 14px;font-size:14px;line-height:1.8}
 .warn{background:rgba(251,191,36,.1);border:1px dashed var(--gold);border-radius:13px;padding:13px 15px;
-  font-size:13px;color:#fcd9a4;margin-bottom:16px;line-height:1.65}
+ font-size:13px;color:#fcd9a4;margin-bottom:16px;line-height:1.65}
 code{background:rgba(255,255,255,.08);border-radius:5px;padding:1px 6px;font-size:12.5px}
+
+/* ---------- แผงปลดล็อกคาบ ---------- */
+.unlock{background:var(--panel);border:1px solid var(--line);border-radius:17px;
+ padding:15px 18px 17px;margin-bottom:16px}
+.unlock h2{font-size:15.5px;margin-bottom:4px}
+.unlock .hint{font-size:12.5px;color:var(--mut);margin-bottom:13px;line-height:1.7}
+.ulrow{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.ulbtn{min-width:52px;padding:9px 0;border-radius:11px;border:1px solid var(--line);
+ background:rgba(255,255,255,.05);color:var(--txt);font-family:'Space Grotesk',sans-serif;
+ font-size:14px;font-weight:700;cursor:pointer;text-align:center}
+.ulbtn:hover{border-color:var(--a1)}
+.ulbtn.on{background:linear-gradient(135deg,#34d399,#10b981);border-color:transparent;color:#05281c}
+.ulbtn.cur{outline:2px solid var(--a1);outline-offset:2px}
+.ulstat{font-size:12.5px;color:var(--mut);margin-top:11px;min-height:19px}
+.codes{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.07);
+ font-size:12.5px;color:var(--mut);line-height:1.9}
+.codes b{font-family:'Space Grotesk',sans-serif;color:var(--txt);letter-spacing:1.5px}
+.codes .cg{display:inline-block;margin-right:14px;white-space:nowrap}
+
+/* ---------- กล่องยืนยันในหน้าเว็บ ----------
+   ไม่ใช้ confirm() ของเบราว์เซอร์ เพราะถูกบล็อกในเว็บวิวและหน้าต่างพรีวิวบางตัว */
+.cfm{position:fixed;inset:0;z-index:9800;background:rgba(5,9,18,.66);
+ display:none;align-items:center;justify-content:center;padding:24px}
+.cfm.on{display:flex}
+.cfm-card{max-width:430px;width:100%;background:var(--panel);border:1px solid var(--line);
+ border-radius:18px;padding:24px 24px 20px}
+.cfm-card h3{font-size:18px;margin-bottom:10px}
+.cfm-card p{font-size:13.5px;color:var(--mut);line-height:1.8;white-space:pre-line;margin-bottom:20px}
+.cfm-row{display:flex;gap:9px;justify-content:flex-end}
+.cfm-row button{padding:11px 20px;border-radius:11px;font-family:'Sarabun',sans-serif;
+ font-size:14px;font-weight:700;cursor:pointer;border:1px solid var(--line);
+ background:rgba(255,255,255,.05);color:var(--txt)}
+.cfm-row button.go{border-color:transparent;background:linear-gradient(135deg,#f43f5e,#be123c);color:#fff}
+
+/* ---------- ประตูรหัสครู ---------- */
+html:not(.authed) body>.wrap{display:none}
+.gate{position:fixed;inset:0;z-index:9999;background:var(--bg);
+ display:flex;align-items:center;justify-content:center;padding:24px}
+html.authed .gate{display:none}
+.gate-card{max-width:380px;width:100%;background:var(--panel);border:1px solid var(--line);
+ border-radius:18px;padding:30px 28px 26px;text-align:center}
+.gate-card .lb{font-family:'Space Grotesk',sans-serif;font-size:10.5px;font-weight:700;
+ letter-spacing:2.6px;color:var(--a1);text-transform:uppercase}
+.gate-card h2{font-size:21px;margin:11px 0 7px}
+.gate-card p{font-size:13.5px;color:var(--mut);line-height:1.7;margin-bottom:19px}
+.gate-card input{width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--line);
+ background:rgba(255,255,255,.05);color:var(--txt);font-family:'Sarabun',sans-serif;
+ font-size:16px;text-align:center;letter-spacing:2px;margin-bottom:10px}
+.gate-card input:focus{outline:0;border-color:var(--a1)}
+.gate-card button{width:100%;padding:13px;border:0;border-radius:12px;
+ background:linear-gradient(135deg,var(--a1),var(--a2));color:#06121f;
+ font-family:'Sarabun',sans-serif;font-size:15px;font-weight:700;cursor:pointer}
+.gate-err{color:#fca5a5;font-size:13px;min-height:20px;margin-bottom:6px}
 </style>
+<script>
+/* เช็กสิทธิ์ก่อนวาดหน้า เพื่อไม่ให้เนื้อหาแวบขึ้นมาก่อนใส่รหัส */
+(function(){
+  try { if (sessionStorage.getItem('combi-teacher') === 'ok')
+        document.documentElement.className += ' authed'; } catch(e){}
+})();
+</script>
 </head>
 <body>
-<div class="wrap">
-  <h1>จอครู — ผลการเล่นทั้งห้อง</h1>
-  <div class="sub">อัปเดตอัตโนมัติจากเครื่องนักเรียน · นักเรียนจับคู่กันเล่น กลุ่มละ 2 รหัสที่ครูแจกให้</div>
-
-  <div id="setup" class="warn" style="display:none">
-    <b>ยังไม่ได้ตั้งค่า Firebase</b> — เปิดไฟล์นี้ด้วย Text Editor แล้วเติม <code>projectId</code> กับ <code>apiKey</code>
-    ในบล็อก <code>var FB</code> ด้านล่างสุดของไฟล์ (ต้องใส่ค่าเดียวกันกับไฟล์เกมทั้ง 8 คาบ)<br>
-    ระหว่างนี้กดปุ่ม <b>“ดูตัวอย่างหน้าจอ”</b> เพื่อดูว่าหน้านี้จะแสดงผลอย่างไรได้เลย
+<div class="cfm" id="cfm" role="dialog" aria-modal="true" aria-labelledby="cfm-h">
+ <div class="cfm-card">
+  <h3 id="cfm-h">ยืนยัน</h3>
+  <p id="cfm-b"></p>
+  <div class="cfm-row">
+   <button type="button" id="cfm-no">ยกเลิก</button>
+   <button type="button" id="cfm-yes" class="go">ยืนยัน</button>
   </div>
-
-  <div class="bar">
-    <div class="fld"><label>รหัสห้อง</label><input id="room" type="text" style="width:130px"></div>
-    <div class="fld"><label>คาบ</label>
-      <select id="cls">
-        <option value="">ทุกคาบ</option>
-        <option value="1">คาบ 1</option><option value="2">คาบ 2</option>
-        <option value="3">คาบ 3</option><option value="4">คาบ 4</option>
-        <option value="5">คาบ 5</option><option value="6">คาบ 6</option>
-        <option value="7">คาบ 7</option><option value="8">คาบ 8</option>
-      </select>
-    </div>
-    <button id="reload">ดึงข้อมูล</button>
-    <button id="demo" class="ghost">ดูตัวอย่างหน้าจอ</button>
-    <button id="reset" class="warn">เริ่มคาบใหม่</button>
-    <button id="showall" class="ghost" style="display:none">แสดงผลเก่าทั้งหมด</button>
-    <button id="csv" class="ghost">ดาวน์โหลดทั้งห้องเป็น CSV</button>
-    <div class="cutinfo" id="cutinfo"></div>
-    <div class="status" id="status">—</div>
-  </div>
-
-  <div class="kpis" id="kpis"></div>
-
-  <div class="grid">
-    <div>
-      <div class="card">
-        <h2>ข้อที่ทั้งห้องทำผิดมากที่สุด <small>เรียงจากมากไปน้อย</small></h2>
-        <div id="missbox"><div class="empty">ยังไม่มีข้อมูล</div></div>
-      </div>
-      <div class="card">
-        <h2>จุดที่ทั้งห้องสับสนบ่อย <small>วางผิดช่องแบบไหนมากที่สุด</small></h2>
-        <div id="confbox"><div class="empty">ยังไม่มีข้อมูล</div></div>
-      </div>
-    </div>
-    <div class="card">
-      <h2>รายกลุ่ม <small id="gcount"></small></h2>
-      <div class="tblwrap">
-        <table>
-          <thead><tr><th>รหัสกลุ่ม</th><th>คาบ</th><th>คะแนน</th><th>ระดับ</th><th>ความคืบหน้า</th><th>ข้อที่ผิดมากสุด</th></tr></thead>
-          <tbody id="tbody"><tr><td colspan="6"><div class="empty">ยังไม่มีข้อมูล</div></td></tr></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
+ </div>
 </div>
 
-<script src="fb-config.js"></script>
+<div class="gate" id="gate">
+ <div class="gate-card">
+  <div class="lb">Teacher Only</div>
+  <h2>หน้านี้สำหรับครู</h2>
+  <p>ใส่รหัสผ่านเพื่อเข้าดูผลการเล่นทั้งห้องและสั่งปลดล็อกคาบเรียน</p>
+  <div class="gate-err" id="gate-err"></div>
+  <input id="gate-pw" type="password" placeholder="รหัสผ่าน" autocomplete="off"
+         aria-label="รหัสผ่านสำหรับครู">
+  <button id="gate-go" type="button">เข้าสู่หน้าจอครู</button>
+ </div>
+</div>
+<div class="wrap">
+ <h1>จอครู — ผลการเล่นทั้งห้อง</h1>
+ <div class="sub">อัปเดตอัตโนมัติจากเครื่องนักเรียน · นักเรียนจับคู่กันเล่น กลุ่มละ 2 รหัสที่ครูแจกให้</div>
+
+ <div id="setup" class="warn" style="display:none">
+ <b>ยังไม่ได้ตั้งค่า Firebase</b> — เปิดไฟล์นี้ด้วย Text Editor แล้วเติม <code>projectId</code> กับ <code>apiKey</code>
+ ในบล็อก <code>var FB</code> ด้านล่างสุดของไฟล์ (ต้องใส่ค่าเดียวกันกับไฟล์เกมทั้ง 8 คาบ)<br>
+ ระหว่างนี้กดปุ่ม <b>“ดูตัวอย่างหน้าจอ”</b> เพื่อดูว่าหน้านี้จะแสดงผลอย่างไรได้เลย
+ </div>
+
+ <div class="bar">
+ <div class="fld"><label>รหัสห้อง</label><input id="room" type="text" style="width:130px"></div>
+ <div class="fld"><label>คาบ</label>
+ <select id="cls">
+ <option value="">ทุกคาบ</option>
+ <option value="1">คาบ 1</option><option value="2">คาบ 2</option>
+ <option value="3">คาบ 3</option><option value="4">คาบ 4</option>
+ <option value="5">คาบ 5</option><option value="6">คาบ 6</option>
+ <option value="7">คาบ 7</option><option value="8">คาบ 8</option>
+ </select>
+ </div>
+ <button id="reload">ดึงข้อมูล</button>
+ <button id="demo" class="ghost">ดูตัวอย่างหน้าจอ</button>
+ <button id="reset" class="warn">เริ่มคาบใหม่</button>
+ <button id="showall" class="ghost" style="display:none">แสดงผลเก่าทั้งหมด</button>
+ <button id="csv" class="ghost">ดาวน์โหลดทั้งห้องเป็น CSV</button>
+ <button id="signout" class="ghost">ล็อกหน้าจอ</button>
+ <div class="cutinfo" id="cutinfo"></div>
+ <div class="status" id="status">—</div>
+ </div>
+
+ <div class="unlock">
+ <h2>ปลดล็อกคาบเรียน</h2>
+ <div class="hint">กดเลือกว่าเปิดให้นักเรียนเล่นถึงคาบไหน คาบที่เลือกและคาบก่อนหน้าจะเล่นได้ทั้งหมด
+ ส่วนคาบถัดไปจะถูกล็อกไว้จนกว่าจะกดเปิด · ค่านี้มีผลกับทุกเครื่องที่ใช้รหัสห้องเดียวกัน</div>
+ <div class="ulrow" id="ulrow"></div>
+ <div class="ulstat" id="ulstat">—</div>
+ <div class="codes" id="ulcodes"></div>
+ </div>
+
+ <div class="kpis" id="kpis"></div>
+
+ <div class="grid">
+ <div>
+ <div class="card">
+ <h2>ข้อที่ทั้งห้องทำผิดมากที่สุด <small>เรียงจากมากไปน้อย</small></h2>
+ <div id="missbox"><div class="empty">ยังไม่มีข้อมูล</div></div>
+ </div>
+ <div class="card">
+ <h2>จุดที่ทั้งห้องสับสนบ่อย <small>วางผิดช่องแบบไหนมากที่สุด</small></h2>
+ <div id="confbox"><div class="empty">ยังไม่มีข้อมูล</div></div>
+ </div>
+ </div>
+ <div class="card">
+ <h2>รายกลุ่ม <small id="gcount"></small></h2>
+ <div class="tblwrap">
+ <table>
+ <thead><tr><th>รหัสกลุ่ม</th><th>คาบ</th><th>คะแนน</th><th>ระดับ</th><th>ความคืบหน้า</th><th>ข้อที่ผิดมากสุด</th></tr></thead>
+ <tbody id="tbody"><tr><td colspan="6"><div class="empty">ยังไม่มีข้อมูล</div></td></tr></tbody>
+ </table>
+ </div>
+ </div>
+ </div>
+</div>
+
+<script src="fb-config.js?v=2"></script>
 <script>
 /* ============================================================
-   ตั้งค่า Firebase — ใส่ค่าเดียวกับที่ใส่ในไฟล์เกมทั้ง 8 คาบ
-   ============================================================ */
+ ตั้งค่า Firebase — ใส่ค่าเดียวกับที่ใส่ในไฟล์เกมทั้ง 8 คาบ
+ ============================================================ */
 var FB = {
-  projectId: '',       /* ← Project ID จาก Firebase */
-  apiKey:    '',       /* ← Web API Key จาก Firebase */
-  room:      'room1'   /* ← รหัสห้อง ต้องตรงกับในเกม */
+ projectId: '', /* ← Project ID จาก Firebase */
+ apiKey: '', /* ← Web API Key จาก Firebase */
+ room: 'room1' /* ← รหัสห้อง ต้องตรงกับในเกม */
 };
 
 /* ถ้ามีไฟล์ fb-config.js วางอยู่ข้างๆ จะใช้ค่าจากไฟล์นั้นแทน
-   (แก้ที่เดียว มีผลทุกคาบ — ไม่มีไฟล์นี้ก็ใช้ค่าด้านบนได้ตามปกติ) */
+ (แก้ที่เดียว มีผลทุกคาบ — ไม่มีไฟล์นี้ก็ใช้ค่าด้านบนได้ตามปกติ) */
 if (window.FB_CONFIG) {
-  FB.projectId = FB_CONFIG.projectId || FB.projectId;
-  FB.apiKey    = FB_CONFIG.apiKey    || FB.apiKey;
-  FB.room      = FB_CONFIG.room      || FB.room;
+ FB.projectId = FB_CONFIG.projectId || FB.projectId;
+ FB.apiKey = FB_CONFIG.apiKey || FB.apiKey;
+ FB.room = FB_CONFIG.room || FB.room;
 }
 
 var rows = [], demoMode = false, timer = null;
@@ -158,252 +250,253 @@ function hm(){ var d = new Date(); return ('0'+d.getHours()).slice(-2)+':'+('0'+
 
 /* ---------- แปลงค่าจาก Firestore ---------- */
 function deVal(v){
-  if(!v || typeof v !== 'object') return v;
-  if('integerValue' in v) return parseInt(v.integerValue, 10);
-  if('doubleValue' in v) return Number(v.doubleValue);
-  if('booleanValue' in v) return v.booleanValue;
-  if('stringValue' in v) return v.stringValue;
-  if('arrayValue' in v) return (v.arrayValue.values || []).map(deVal);
-  if('mapValue' in v){
-    var o = {}, f = v.mapValue.fields || {};
-    for(var k in f) o[k] = deVal(f[k]);
-    return o;
-  }
-  return '';
+ if(!v || typeof v !== 'object') return v;
+ if('integerValue' in v) return parseInt(v.integerValue, 10);
+ if('doubleValue' in v) return Number(v.doubleValue);
+ if('booleanValue' in v) return v.booleanValue;
+ if('stringValue' in v) return v.stringValue;
+ if('arrayValue' in v) return (v.arrayValue.values || []).map(deVal);
+ if('mapValue' in v){
+ var o = {}, f = v.mapValue.fields || {};
+ for(var k in f) o[k] = deVal(f[k]);
+ return o;
+ }
+ return '';
 }
 function deDoc(d){
-  var o = {}, f = d.fields || {};
-  for(var k in f) o[k] = deVal(f[k]);
-  return o;
+ var o = {}, f = d.fields || {};
+ for(var k in f) o[k] = deVal(f[k]);
+ return o;
 }
 
 /* ---------- ดึงข้อมูล ----------
-   เลือกคาบไว้ = ดึงเฉพาะคาบนั้น (อ่าน ~20 เอกสาร) ประหยัดโควตาฟรีมาก
-   เลือก "ทุกคาบ" = ดึงทั้งหมด ใช้เฉพาะตอนสรุปท้ายคาบ ไม่รีเฟรชอัตโนมัติ  */
+ เลือกคาบไว้ = ดึงเฉพาะคาบนั้น (อ่าน ~20 เอกสาร) ประหยัดโควตาฟรีมาก
+ เลือก "ทุกคาบ" = ดึงทั้งหมด ใช้เฉพาะตอนสรุปท้ายคาบ ไม่รีเฟรชอัตโนมัติ */
 var reads = 0;
 function load(){
-  if(!fbOn()){ $('status').textContent = 'ยังไม่ได้ตั้งค่า Firebase'; return; }
-  var cls = $('cls').value;
-  var room = ($('room').value || '').trim() || FB.room;
-  if(!room){ $('status').textContent = 'ใส่รหัสห้องก่อนจึงจะดึงข้อมูลได้'; return; }
-  $('status').textContent = 'กำลังดึงข้อมูล…';
-  /* ข้อมูลเก็บอยู่ใต้ rooms/<รหัสห้อง>/results — ต้องรู้รหัสห้องจึงจะอ่านได้ */
-  var roomSeg = encodeURIComponent(String(room).replace(/[^A-Za-z0-9_\-]/g, '-'));
-  var base = 'https://firestore.googleapis.com/v1/projects/' + FB.projectId +
-             '/databases/(default)/documents/rooms/' + roomSeg;
-  var req;
-  if(cls){
-    req = fetch(base + ':runQuery?key=' + encodeURIComponent(FB.apiKey), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ structuredQuery: {
-        from: [{ collectionId: 'results' }],
-        where: { fieldFilter: { field: { fieldPath: 'cls' }, op: 'EQUAL', value: { stringValue: String(cls) } } },
-        limit: 300
-      }})
-    }).then(function(r){
-      if(!r.ok) return r.text().then(function(t){ throw new Error(t.slice(0,140)); });
-      return r.json();
-    }).then(function(a){
-      return (a || []).filter(function(x){ return x.document; }).map(function(x){ return deDoc(x.document); });
-    });
-  } else {
-    req = fetch(base + '/results?pageSize=300&key=' + encodeURIComponent(FB.apiKey))
-      .then(function(r){
-        if(!r.ok) return r.text().then(function(t){ throw new Error(t.slice(0,140)); });
-        return r.json();
-      })
-      .then(function(j){ return (j.documents || []).map(deDoc); });
-  }
-  req.then(function(list){
-    demoMode = false; rows = list; reads += list.length;
-    render();   /* เรนเดอร์ก่อน เพื่อให้ตัวเลขในแถบสถานะตรงกับจำนวนกลุ่มที่แสดงจริง */
-    $('status').textContent = 'อัปเดต ' + hm() + ' · ' + filtered().length + ' กลุ่ม' +
-      (cls ? ' (คาบ ' + cls + ')' : ' (ทุกคาบ — ไม่รีเฟรชอัตโนมัติ)') +
-      ' · อ่านสะสม ' + reads;
-    render();
-  }).catch(function(e){
-    $('status').textContent = 'ดึงข้อมูลไม่ได้: ' + String(e.message || e).slice(0, 90);
-  });
+ if(!fbOn()){ $('status').textContent = 'ยังไม่ได้ตั้งค่า Firebase'; return; }
+ var cls = $('cls').value;
+ var room = ($('room').value || '').trim() || FB.room;
+ if(!room){ $('status').textContent = 'ใส่รหัสห้องก่อนจึงจะดึงข้อมูลได้'; return; }
+ $('status').textContent = 'กำลังดึงข้อมูล…';
+ /* ข้อมูลเก็บอยู่ใต้ rooms/<รหัสห้อง>/results — ต้องรู้รหัสห้องจึงจะอ่านได้ */
+ var roomSeg = encodeURIComponent(String(room).replace(/[^A-Za-z0-9_\-]/g, '-'));
+ var base = 'https://firestore.googleapis.com/v1/projects/' + FB.projectId +
+ '/databases/(default)/documents/rooms/' + roomSeg;
+ var req;
+ if(cls){
+ req = fetch(base + ':runQuery?key=' + encodeURIComponent(FB.apiKey), {
+ method: 'POST',
+ headers: { 'Content-Type': 'application/json' },
+ body: JSON.stringify({ structuredQuery: {
+ from: [{ collectionId: 'results' }],
+ where: { fieldFilter: { field: { fieldPath: 'cls' }, op: 'EQUAL', value: { stringValue: String(cls) } } },
+ limit: 300
+ }})
+ }).then(function(r){
+ if(!r.ok) return r.text().then(function(t){ throw new Error(t.slice(0,140)); });
+ return r.json();
+ }).then(function(a){
+ return (a || []).filter(function(x){ return x.document; }).map(function(x){ return deDoc(x.document); });
+ });
+ } else {
+ req = fetch(base + '/results?pageSize=300&key=' + encodeURIComponent(FB.apiKey))
+ .then(function(r){
+ if(!r.ok) return r.text().then(function(t){ throw new Error(t.slice(0,140)); });
+ return r.json();
+ })
+ .then(function(j){ return (j.documents || []).map(deDoc)
+ .filter(function(x){ return x.kind !== 'unlock' && x.group !== 'ZZ-UNLOCK'; }); });
+ }
+ req.then(function(list){
+ demoMode = false; rows = list; reads += list.length;
+ render(); /* เรนเดอร์ก่อน เพื่อให้ตัวเลขในแถบสถานะตรงกับจำนวนกลุ่มที่แสดงจริง */
+ $('status').textContent = 'อัปเดต ' + hm() + ' · ' + filtered().length + ' กลุ่ม' +
+ (cls ? ' (คาบ ' + cls + ')' : ' (ทุกคาบ — ไม่รีเฟรชอัตโนมัติ)') +
+ ' · อ่านสะสม ' + reads;
+ render();
+ }).catch(function(e){
+ $('status').textContent = 'ดึงข้อมูลไม่ได้: ' + String(e.message || e).slice(0, 90);
+ });
 }
 function autoRefresh(){
-  if(timer){ clearInterval(timer); timer = null; }
-  if(fbOn() && $('cls').value) timer = setInterval(load, 20000);   /* รีเฟรชทุก 20 วิ เฉพาะตอนเลือกคาบไว้ */
+ if(timer){ clearInterval(timer); timer = null; }
+ if(fbOn() && $('cls').value) timer = setInterval(load, 20000); /* รีเฟรชทุก 20 วิ เฉพาะตอนเลือกคาบไว้ */
 }
 
 /* ---------- ข้อมูลตัวอย่างไว้ดูหน้าจอก่อนต่อ Firebase ---------- */
 function makeDemo(){
-  var texts = {
-    3:'🃏 สุ่มหยิบไพ่ 1 ใบจากสำรับ (52 ใบ) ให้ได้ "ไพ่สีแดง" หรือ "ไพ่คิง (K)"',
-    5:'🔢 สุ่มเลข 1-100 จำนวน 1 ใบ ให้ได้เลขที่ "หาร 2 ลงตัว" หรือ "หาร 3 ลงตัว"',
-    7:'🚗 เดินทางจาก A ไป C โดยต้องผ่าน B (AไปB มี 3 ทาง, BไปC มี 4 ทาง)',
-    9:'🔮 สุ่มหยิบลูกบอล 1 ลูกจากเลข 1-20 ให้ได้ "เลขคู่" หรือ "เลขที่หาร 5 ลงตัว"',
-    1:'👕 แต่งตัวออกจากบ้าน โดยมีเสื้อ 3 ตัว และกางเกง 2 ตัว'
-  };
-  var out = [], seat = 1;
-  for(var g = 0; g < 20; g++){
-    var miss = {}, titles = {}, tot = 0;
-    [3,5,7,9,1].forEach(function(qid, i){
-      if(Math.random() < [0.8,0.6,0.75,0.4,0.25][i]){
-        var n = 1 + Math.floor(Math.random() * 3);
-        miss[qid] = n; titles[qid] = texts[qid]; tot += n;
-      }
-    });
-    var pct = Math.max(25, Math.min(100, Math.round(95 - tot * 6 + (Math.random()*14-7))));
-    var pts = Math.round(380 * pct / 100);
-    out.push({
-      room: FB.room, cls: '2', group: seat + '-' + (seat+1), g1: String(seat), g2: String(seat+1),
-      pts: pts, max: 380, pct: pct,
-      level: pct >= 80 ? 'ดีมาก' : pct >= 60 ? 'ดี' : pct >= 40 ? 'พอใช้' : 'ต้องปรับปรุง',
-      placed: Math.min(10, 6 + Math.floor(Math.random()*5)), n: 10,
-      miss: miss, titles: titles,
-      conf: Math.random() < 0.6 ? ['มีส่วน ร่วมกัน → เลือก ทางเดียว|' + (1 + Math.floor(Math.random()*2))] : [],
-      ts: new Date().toISOString()
-    });
-    seat += 2;
-  }
-  return out;
+ var texts = {
+ 3:' สุ่มหยิบไพ่ 1 ใบจากสำรับ (52 ใบ) ให้ได้ "ไพ่สีแดง" หรือ "ไพ่คิง (K)"',
+ 5:' สุ่มเลข 1-100 จำนวน 1 ใบ ให้ได้เลขที่ "หาร 2 ลงตัว" หรือ "หาร 3 ลงตัว"',
+ 7:' เดินทางจาก A ไป C โดยต้องผ่าน B (AไปB มี 3 ทาง, BไปC มี 4 ทาง)',
+ 9:' สุ่มหยิบลูกบอล 1 ลูกจากเลข 1-20 ให้ได้ "เลขคู่" หรือ "เลขที่หาร 5 ลงตัว"',
+ 1:' แต่งตัวออกจากบ้าน โดยมีเสื้อ 3 ตัว และกางเกง 2 ตัว'
+ };
+ var out = [], seat = 1;
+ for(var g = 0; g < 20; g++){
+ var miss = {}, titles = {}, tot = 0;
+ [3,5,7,9,1].forEach(function(qid, i){
+ if(Math.random() < [0.8,0.6,0.75,0.4,0.25][i]){
+ var n = 1 + Math.floor(Math.random() * 3);
+ miss[qid] = n; titles[qid] = texts[qid]; tot += n;
+ }
+ });
+ var pct = Math.max(25, Math.min(100, Math.round(95 - tot * 6 + (Math.random()*14-7))));
+ var pts = Math.round(380 * pct / 100);
+ out.push({
+ room: FB.room, cls: '2', group: seat + '-' + (seat+1), g1: String(seat), g2: String(seat+1),
+ pts: pts, max: 380, pct: pct,
+ level: pct >= 80 ? 'ดีมาก' : pct >= 60 ? 'ดี' : pct >= 40 ? 'พอใช้' : 'ต้องปรับปรุง',
+ placed: Math.min(10, 6 + Math.floor(Math.random()*5)), n: 10,
+ miss: miss, titles: titles,
+ conf: Math.random() < 0.6 ? ['มีส่วน ร่วมกัน → เลือก ทางเดียว|' + (1 + Math.floor(Math.random()*2))] : [],
+ ts: new Date().toISOString()
+ });
+ seat += 2;
+ }
+ return out;
 }
 
 /* ---------- แสดงผล ---------- */
 function noEmoji(s){
-  return String(s == null ? '' : s)
-    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/gu, '')
-    .replace(/\s{2,}/g, ' ').trim();
+ return String(s == null ? '' : s)
+ .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/gu, '')
+ .replace(/\s{2,}/g, ' ').trim();
 }
 function lvClass(l){
-  return l === 'ดีมาก' ? 'lv-vg' : l === 'ดี' ? 'lv-g' : l === 'พอใช้' ? 'lv-ok' : 'lv-bad';
+ return l === 'ดีมาก' ? 'lv-vg' : l === 'ดี' ? 'lv-g' : l === 'พอใช้' ? 'lv-ok' : 'lv-bad';
 }
 /* ---------- เริ่มคาบใหม่ ----------
-   เก็บ "เวลาเริ่มคาบ" ไว้ในเครื่องของครู แล้วซ่อนผลที่ส่งมาก่อนเวลานั้น
-   ไม่ได้ลบข้อมูลใน Firebase (กฎความปลอดภัยห้ามลบอยู่แล้ว) กดดูย้อนหลังได้ตลอด
-   กลุ่มที่ยังเล่นอยู่จะเด้งกลับขึ้นจอเองทันทีที่ส่งผลครั้งถัดไป */
+ เก็บ "เวลาเริ่มคาบ" ไว้ในเครื่องของครู แล้วซ่อนผลที่ส่งมาก่อนเวลานั้น
+ ไม่ได้ลบข้อมูลใน Firebase (กฎความปลอดภัยห้ามลบอยู่แล้ว) กดดูย้อนหลังได้ตลอด
+ กลุ่มที่ยังเล่นอยู่จะเด้งกลับขึ้นจอเองทันทีที่ส่งผลครั้งถัดไป */
 var CUTKEY = 'combi-teacher-cutoff';
 function getCut(){ try { return localStorage.getItem(CUTKEY) || ''; } catch(e){ return ''; } }
 function setCut(v){
-  try { if(v) localStorage.setItem(CUTKEY, v); else localStorage.removeItem(CUTKEY); } catch(e){}
+ try { if(v) localStorage.setItem(CUTKEY, v); else localStorage.removeItem(CUTKEY); } catch(e){}
 }
 function cutLabel(iso){
-  var d = new Date(iso);
-  if(isNaN(d)) return '';
-  return ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2) + ' น.';
+ var d = new Date(iso);
+ if(isNaN(d)) return '';
+ return ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2) + ' น.';
 }
 function updateCutUI(){
-  var cut = getCut(), el = $('cutinfo'), btn = $('showall');
-  if(cut){
-    el.textContent = 'เริ่มคาบใหม่เมื่อ ' + cutLabel(cut) + ' · ซ่อนผลก่อนหน้านั้นอยู่';
-    el.classList.add('on'); btn.style.display = '';
-  } else {
-    el.textContent = ''; el.classList.remove('on'); btn.style.display = 'none';
-  }
+ var cut = getCut(), el = $('cutinfo'), btn = $('showall');
+ if(cut){
+ el.textContent = 'เริ่มคาบใหม่เมื่อ ' + cutLabel(cut) + ' · ซ่อนผลก่อนหน้านั้นอยู่';
+ el.classList.add('on'); btn.style.display = '';
+ } else {
+ el.textContent = ''; el.classList.remove('on'); btn.style.display = 'none';
+ }
 }
 
 function filtered(){
-  var c = $('cls').value, r = $('room').value.trim(), cut = getCut();
-  return rows.filter(function(x){
-    if(c && String(x.cls) !== c) return false;
-    if(r && String(x.room) !== r && !demoMode) return false;
-    if(cut && !demoMode && String(x.ts || '') < cut) return false;
-    return true;
-  });
+ var c = $('cls').value, r = $('room').value.trim(), cut = getCut();
+ return rows.filter(function(x){
+ if(c && String(x.cls) !== c) return false;
+ if(r && String(x.room) !== r && !demoMode) return false;
+ if(cut && !demoMode && String(x.ts || '') < cut) return false;
+ return true;
+ });
 }
 function render(){
-  var data = filtered();
-  $('gcount').textContent = data.length + ' กลุ่ม';
+ var data = filtered();
+ $('gcount').textContent = data.length + ' กลุ่ม';
 
-  /* --- KPI --- */
-  var done = data.filter(function(x){ return x.placed >= x.n; }).length;
-  var avg = data.length ? Math.round(data.reduce(function(s,x){ return s + (x.pct||0); }, 0) / data.length) : 0;
-  var lv = { 'ดีมาก':0, 'ดี':0, 'พอใช้':0, 'ต้องปรับปรุง':0 };
-  data.forEach(function(x){ if(lv[x.level] !== undefined) lv[x.level]++; });
-  $('kpis').innerHTML =
-    kpi('กลุ่มที่ส่งผลแล้ว', data.length, 'var(--a1)') +
-    kpi('เล่นครบทุกข้อ', done + '/' + data.length, 'var(--ok)') +
-    kpi('คะแนนเฉลี่ย', avg + '%', 'var(--gold)') +
-    kpi('ดีมาก / ดี', lv['ดีมาก'] + ' / ' + lv['ดี'], '#7dd3fc') +
-    kpi('พอใช้ / ปรับปรุง', lv['พอใช้'] + ' / ' + lv['ต้องปรับปรุง'], 'var(--bad)');
+ /* --- KPI --- */
+ var done = data.filter(function(x){ return x.placed >= x.n; }).length;
+ var avg = data.length ? Math.round(data.reduce(function(s,x){ return s + (x.pct||0); }, 0) / data.length) : 0;
+ var lv = { 'ดีมาก':0, 'ดี':0, 'พอใช้':0, 'ต้องปรับปรุง':0 };
+ data.forEach(function(x){ if(lv[x.level] !== undefined) lv[x.level]++; });
+ $('kpis').innerHTML =
+ kpi('กลุ่มที่ส่งผลแล้ว', data.length, 'var(--a1)') +
+ kpi('เล่นครบทุกข้อ', done + '/' + data.length, 'var(--ok)') +
+ kpi('คะแนนเฉลี่ย', avg + '%', 'var(--gold)') +
+ kpi('ดีมาก / ดี', lv['ดีมาก'] + ' / ' + lv['ดี'], '#7dd3fc') +
+ kpi('พอใช้ / ปรับปรุง', lv['พอใช้'] + ' / ' + lv['ต้องปรับปรุง'], 'var(--bad)');
 
-  /* --- ข้อที่ผิดมากที่สุด --- */
-  var agg = {};
-  data.forEach(function(x){
-    var m = x.miss || {}, t = x.titles || {};
-    for(var qid in m){
-      if(!agg[qid]) agg[qid] = { qid: qid, n: 0, groups: 0, text: t[qid] || ('ข้อ ' + qid) };
-      agg[qid].n += m[qid];
-      agg[qid].groups++;
-      if(t[qid]) agg[qid].text = t[qid];
-    }
-  });
-  var list = Object.keys(agg).map(function(k){ return agg[k]; })
-              .sort(function(a,b){ return b.n - a.n || b.groups - a.groups; });
-  var top = list[0] ? list[0].n : 1;
-  $('missbox').innerHTML = list.length ? list.slice(0, 10).map(function(x){
-    return '<div class="mrow"><div class="mtop">' +
-      '<span class="qn">ข้อ ' + x.qid + '</span>' +
-      '<span class="qt">' + noEmoji(x.text) + '</span>' +
-      '<span class="qc">ผิด ' + x.n + ' ครั้ง · ' + x.groups + ' กลุ่ม</span></div>' +
-      '<div class="mbar"><i style="width:' + Math.round(x.n / top * 100) + '%"></i></div></div>';
-  }).join('') : '<div class="empty">ยังไม่มีข้อมูล</div>';
+ /* --- ข้อที่ผิดมากที่สุด --- */
+ var agg = {};
+ data.forEach(function(x){
+ var m = x.miss || {}, t = x.titles || {};
+ for(var qid in m){
+ if(!agg[qid]) agg[qid] = { qid: qid, n: 0, groups: 0, text: t[qid] || ('ข้อ ' + qid) };
+ agg[qid].n += m[qid];
+ agg[qid].groups++;
+ if(t[qid]) agg[qid].text = t[qid];
+ }
+ });
+ var list = Object.keys(agg).map(function(k){ return agg[k]; })
+ .sort(function(a,b){ return b.n - a.n || b.groups - a.groups; });
+ var top = list[0] ? list[0].n : 1;
+ $('missbox').innerHTML = list.length ? list.slice(0, 10).map(function(x){
+ return '<div class="mrow"><div class="mtop">' +
+ '<span class="qn">ข้อ ' + x.qid + '</span>' +
+ '<span class="qt">' + noEmoji(x.text) + '</span>' +
+ '<span class="qc">ผิด ' + x.n + ' ครั้ง · ' + x.groups + ' กลุ่ม</span></div>' +
+ '<div class="mbar"><i style="width:' + Math.round(x.n / top * 100) + '%"></i></div></div>';
+ }).join('') : '<div class="empty">ยังไม่มีข้อมูล</div>';
 
-  /* --- จุดสับสน --- */
-  var cf = {};
-  data.forEach(function(x){
-    (x.conf || []).forEach(function(s){
-      var p = String(s).split('|');
-      if(p.length === 2) cf[p[0]] = (cf[p[0]] || 0) + (parseInt(p[1], 10) || 0);
-    });
-  });
-  var ck = Object.keys(cf).sort(function(a,b){ return cf[b] - cf[a]; });
-  var cmax = ck.length ? cf[ck[0]] : 1;
-  $('confbox').innerHTML = ck.length ? ck.slice(0, 8).map(function(k){
-    return '<div class="mrow"><div class="mtop"><span class="qt">' + noEmoji(k) +
-      '</span><span class="qc">' + cf[k] + ' ครั้ง</span></div>' +
-      '<div class="mbar"><i style="width:' + Math.round(cf[k] / cmax * 100) + '%;background:linear-gradient(90deg,#a855f7,#38bdf8)"></i></div></div>';
-  }).join('') : '<div class="empty">ยังไม่มีการวางผิดช่อง</div>';
+ /* --- จุดสับสน --- */
+ var cf = {};
+ data.forEach(function(x){
+ (x.conf || []).forEach(function(s){
+ var p = String(s).split('|');
+ if(p.length === 2) cf[p[0]] = (cf[p[0]] || 0) + (parseInt(p[1], 10) || 0);
+ });
+ });
+ var ck = Object.keys(cf).sort(function(a,b){ return cf[b] - cf[a]; });
+ var cmax = ck.length ? cf[ck[0]] : 1;
+ $('confbox').innerHTML = ck.length ? ck.slice(0, 8).map(function(k){
+ return '<div class="mrow"><div class="mtop"><span class="qt">' + noEmoji(k) +
+ '</span><span class="qc">' + cf[k] + ' ครั้ง</span></div>' +
+ '<div class="mbar"><i style="width:' + Math.round(cf[k] / cmax * 100) + '%;background:linear-gradient(90deg,#a855f7,#38bdf8)"></i></div></div>';
+ }).join('') : '<div class="empty">ยังไม่มีการวางผิดช่อง</div>';
 
-  /* --- ตารางกลุ่ม --- */
-  data.sort(function(a,b){ return (b.pct||0) - (a.pct||0); });
-  $('tbody').innerHTML = data.length ? data.map(function(x){
-    var m = x.miss || {}, t = x.titles || {}, best = '', bn = 0;
-    for(var q in m){ if(m[q] > bn){ bn = m[q]; best = 'ข้อ ' + q; } }
-    var prog = Math.round((x.placed || 0) / (x.n || 1) * 100);
-    return '<tr>' +
-      '<td class="num">' + (x.group || '-') + '</td>' +
-      '<td>' + (x.cls || '-') + '</td>' +
-      '<td class="num">' + (x.pts||0) + '/' + (x.max||0) + '<br><span style="color:var(--mut);font-size:12px">' + (x.pct||0) + '%</span></td>' +
-      '<td><span class="pill ' + lvClass(x.level) + '">' + (x.level || '-') + '</span></td>' +
-      '<td>' + (x.placed||0) + '/' + (x.n||0) + '<div class="prog"><i style="width:' + prog + '%"></i></div></td>' +
-      '<td>' + (best ? best + ' <span style="color:var(--mut)">(' + bn + ' ครั้ง)</span>' : '—') + '</td>' +
-    '</tr>';
-  }).join('') : '<tr><td colspan="6"><div class="empty">ยังไม่มีกลุ่มไหนส่งผล<br>ให้นักเรียนใส่รหัสในเกมแล้วเริ่มเล่นได้เลย</div></td></tr>';
+ /* --- ตารางกลุ่ม --- */
+ data.sort(function(a,b){ return (b.pct||0) - (a.pct||0); });
+ $('tbody').innerHTML = data.length ? data.map(function(x){
+ var m = x.miss || {}, t = x.titles || {}, best = '', bn = 0;
+ for(var q in m){ if(m[q] > bn){ bn = m[q]; best = 'ข้อ ' + q; } }
+ var prog = Math.round((x.placed || 0) / (x.n || 1) * 100);
+ return '<tr>' +
+ '<td class="num">' + (x.group || '-') + '</td>' +
+ '<td>' + (x.cls || '-') + '</td>' +
+ '<td class="num">' + (x.pts||0) + '/' + (x.max||0) + '<br><span style="color:var(--mut);font-size:12px">' + (x.pct||0) + '%</span></td>' +
+ '<td><span class="pill ' + lvClass(x.level) + '">' + (x.level || '-') + '</span></td>' +
+ '<td>' + (x.placed||0) + '/' + (x.n||0) + '<div class="prog"><i style="width:' + prog + '%"></i></div></td>' +
+ '<td>' + (best ? best + ' <span style="color:var(--mut)">(' + bn + ' ครั้ง)</span>' : '—') + '</td>' +
+ '</tr>';
+ }).join('') : '<tr><td colspan="6"><div class="empty">ยังไม่มีกลุ่มไหนส่งผล<br>ให้นักเรียนใส่รหัสในเกมแล้วเริ่มเล่นได้เลย</div></td></tr>';
 }
 function kpi(k, v, c){
-  return '<div class="kpi"><div class="k">' + k + '</div><div class="v" style="color:' + c + '">' + v + '</div></div>';
+ return '<div class="kpi"><div class="k">' + k + '</div><div class="v" style="color:' + c + '">' + v + '</div></div>';
 }
 
 /* ---------- ดาวน์โหลดทั้งห้อง ---------- */
 function csvAll(){
-  var data = filtered();
-  if(!data.length){ alert('ยังไม่มีข้อมูลให้ดาวน์โหลด'); return; }
-  var head = ['รหัสกลุ่ม','รหัส1','รหัส2','คาบ','คะแนน','เต็ม','ร้อยละ','ระดับ','ทำได้','ทั้งหมด',
-              'เหตุผลถูกครั้งแรก','วางถูกครั้งแรก','คิดเลขสำเร็จ','ผิดเหตุผล','ผิดช่อง','ผิดคำนวณ',
-              'ใช้คำใบ้','ต่อเนื่องสูงสุด','ข้อที่ผิด','เวลาอัปเดต'];
-  var lines = [head.join(',')];
-  data.forEach(function(x){
-    var m = x.miss || {}, mm = Object.keys(m).map(function(q){ return 'ข้อ' + q + '=' + m[q]; }).join(' ');
-    var row = [x.group, x.g1, x.g2, x.cls, x.pts, x.max, x.pct, x.level, x.placed, x.n,
-               x.rFirst, x.pFirst, x.calcDone, x.rW, x.pW, x.cW, x.hints, x.best, mm, x.ts];
-    lines.push(row.map(function(v){
-      v = String(v === undefined ? '' : v);
-      return /[",\n]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v;
-    }).join(','));
-  });
-  var blob = new Blob(['﻿' + lines.join('\n')], { type:'text/csv;charset=utf-8;' });
-  var a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'ผลทั้งห้อง_' + ($('cls').value ? 'คาบ' + $('cls').value : 'ทุกคาบ') + '.csv';
-  document.body.appendChild(a); a.click();
-  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1200);
+ var data = filtered();
+ if(!data.length){ alert('ยังไม่มีข้อมูลให้ดาวน์โหลด'); return; }
+ var head = ['รหัสกลุ่ม','รหัส1','รหัส2','คาบ','คะแนน','เต็ม','ร้อยละ','ระดับ','ทำได้','ทั้งหมด',
+ 'เหตุผลถูกครั้งแรก','วางถูกครั้งแรก','คิดเลขสำเร็จ','ผิดเหตุผล','ผิดช่อง','ผิดคำนวณ',
+ 'ใช้คำใบ้','ต่อเนื่องสูงสุด','ข้อที่ผิด','เวลาอัปเดต'];
+ var lines = [head.join(',')];
+ data.forEach(function(x){
+ var m = x.miss || {}, mm = Object.keys(m).map(function(q){ return 'ข้อ' + q + '=' + m[q]; }).join(' ');
+ var row = [x.group, x.g1, x.g2, x.cls, x.pts, x.max, x.pct, x.level, x.placed, x.n,
+ x.rFirst, x.pFirst, x.calcDone, x.rW, x.pW, x.cW, x.hints, x.best, mm, x.ts];
+ lines.push(row.map(function(v){
+ v = String(v === undefined ? '' : v);
+ return /[",\n]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v;
+ }).join(','));
+ });
+ var blob = new Blob(['﻿' + lines.join('\n')], { type:'text/csv;charset=utf-8;' });
+ var a = document.createElement('a');
+ a.href = URL.createObjectURL(blob);
+ a.download = 'ผลทั้งห้อง_' + ($('cls').value ? 'คาบ' + $('cls').value : 'ทุกคาบ') + '.csv';
+ document.body.appendChild(a); a.click();
+ setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1200);
 }
 
 /* ---------- เริ่มทำงาน ---------- */
@@ -413,37 +506,179 @@ updateCutUI();
 $('reload').addEventListener('click', load);
 $('csv').addEventListener('click', csvAll);
 $('cls').addEventListener('change', function(){
-  render();
-  if(fbOn() && !demoMode){ load(); autoRefresh(); }
+ render();
+ if(fbOn() && !demoMode){ load(); autoRefresh(); }
 });
 var roomTimer = null;
 $('room').addEventListener('input', function(){
-  render();
-  if(roomTimer) clearTimeout(roomTimer);
-  /* รหัสห้องอยู่ในเส้นทางของข้อมูลแล้ว เปลี่ยนรหัสห้องจึงต้องดึงข้อมูลใหม่ */
-  roomTimer = setTimeout(function(){ if(fbOn() && !demoMode) load(); }, 900);
+ render();
+ if(roomTimer) clearTimeout(roomTimer);
+ /* รหัสห้องอยู่ในเส้นทางของข้อมูลแล้ว เปลี่ยนรหัสห้องจึงต้องดึงข้อมูลใหม่ */
+ roomTimer = setTimeout(function(){ if(fbOn() && !demoMode) load(); }, 900);
 });
+/* กล่องยืนยันในหน้าเว็บ ใช้แทน confirm() ที่ถูกบล็อกในเว็บวิวบางตัว */
+function askConfirm(title, body, okLabel){
+ return new Promise(function(resolve){
+  var box = $('cfm');
+  $('cfm-h').textContent = title;
+  $('cfm-b').textContent = body;
+  $('cfm-yes').textContent = okLabel || 'ยืนยัน';
+  box.classList.add('on');
+  function done(v){
+   box.classList.remove('on');
+   $('cfm-yes').onclick = null; $('cfm-no').onclick = null;
+   box.onclick = null; document.onkeydown = null;
+   resolve(v);
+  }
+  $('cfm-yes').onclick = function(){ done(true); };
+  $('cfm-no').onclick  = function(){ done(false); };
+  box.onclick = function(e){ if(e.target === box) done(false); };
+  document.onkeydown = function(e){ if(e.key === 'Escape') done(false); };
+  setTimeout(function(){ $('cfm-yes').focus(); }, 80);
+ });
+}
+
 $('reset').addEventListener('click', function(){
-  if(!confirm('เริ่มคาบใหม่\n\nผลของกลุ่มที่ส่งมาก่อนตอนนี้จะถูกซ่อนออกจากจอ\nข้อมูลเก่าไม่ได้ถูกลบ กดปุ่ม "แสดงผลเก่าทั้งหมด" เรียกกลับมาดูได้ตลอด\n\nยืนยันเริ่มคาบใหม่หรือไม่?')) return;
-  setCut(new Date().toISOString());
-  updateCutUI(); render();
-  $('status').textContent = 'เริ่มคาบใหม่แล้ว · รอกลุ่มแรกส่งผลเข้ามา';
+ askConfirm('เริ่มคาบใหม่',
+  'ผลของกลุ่มที่ส่งมาก่อนตอนนี้จะถูกซ่อนออกจากจอ\n' +
+  'ข้อมูลเก่าไม่ได้ถูกลบ กดปุ่ม "แสดงผลเก่าทั้งหมด" เรียกกลับมาดูได้ตลอด',
+  'เริ่มคาบใหม่').then(function(ok){
+   if(!ok) return;
+   setCut(new Date().toISOString());
+   updateCutUI(); render();
+   $('status').textContent = 'เริ่มคาบใหม่แล้ว · รอกลุ่มแรกส่งผลเข้ามา';
+  });
 });
 $('showall').addEventListener('click', function(){
-  setCut(''); updateCutUI(); render();
-  $('status').textContent = 'กลับมาแสดงผลทั้งหมดแล้ว';
+ setCut(''); updateCutUI(); render();
+ $('status').textContent = 'กลับมาแสดงผลทั้งหมดแล้ว';
 });
 $('demo').addEventListener('click', function(){
-  demoMode = true; rows = makeDemo();
-  $('status').textContent = 'กำลังแสดงข้อมูลตัวอย่าง (ไม่ใช่ข้อมูลจริง)';
-  render();
+ demoMode = true; rows = makeDemo();
+ $('status').textContent = 'กำลังแสดงข้อมูลตัวอย่าง (ไม่ใช่ข้อมูลจริง)';
+ render();
 });
 if(fbOn()){
-  load();
-  autoRefresh();
+ load();
+ autoRefresh();
 } else {
-  $('status').textContent = 'ยังไม่ได้ตั้งค่า Firebase — กด “ดูตัวอย่างหน้าจอ” ได้';
+ $('status').textContent = 'ยังไม่ได้ตั้งค่า Firebase — กด “ดูตัวอย่างหน้าจอ” ได้';
 }
+</script>
+<script src="lock.js?v=17"></script>
+<script>
+/* ---------- แผงปลดล็อกคาบ ---------- */
+(function(){
+ var L = window.CombiLock; if(!L) return;
+ var row = document.getElementById('ulrow');
+ var stat = document.getElementById('ulstat');
+ var codes = document.getElementById('ulcodes');
+ var cur = L.cachedOpen() || 1;
+
+ function paint(){
+ row.innerHTML = '';
+ for(var i = 1; i <= L.TOTAL; i++){
+ (function(n){
+ var b = document.createElement('button');
+ b.type = 'button';
+ b.className = 'ulbtn' + (n <= cur ? ' on' : '') + (n === cur ? ' cur' : '');
+ b.textContent = n;
+ b.title = 'เปิดถึงคาบ ' + n;
+ b.addEventListener('click', function(){ apply(n); });
+ row.appendChild(b);
+ })(i);
+ }
+ var out = [];
+ for(var k = 2; k <= L.TOTAL; k++) out.push('<span class="cg">คาบ ' + k + ' <b>' + L.codeFor(k) + '</b></span>');
+ codes.innerHTML = '<div style="margin-bottom:5px">รหัสสำรองกรณีเน็ตล่ม — บอกรหัสให้นักเรียนพิมพ์เองที่หน้าเลือกตอน</div>' + out.join('');
+ }
+
+ function apply(n){
+ if(!L.on()){ stat.textContent = 'ยังไม่ได้ตั้งค่า Firebase จึงยังสั่งปลดล็อกข้ามเครื่องไม่ได้'; return; }
+ stat.textContent = 'กำลังบันทึก…';
+ L.setOpen(n).then(function(v){
+ cur = v; paint();
+ stat.textContent = 'เปิดถึงคาบ ' + v + ' แล้ว · นักเรียนรีเฟรชหน้าเลือกตอนจะเห็นทันที';
+ }).catch(function(e){
+ stat.innerHTML = '<span style="color:#fca5a5">บันทึกไม่สำเร็จ</span> — ' +
+   String(e.message || e).slice(0, 300) +
+   '<br>ระหว่างนี้ใช้รหัสสำรอง 4 หลักด้านล่างบอกนักเรียนแทนได้';
+   console.error('[unlock]', e);
+ });
+ }
+
+ paint();
+ if(L.on()){
+ L.fetchOpen().then(function(st){
+ cur = st.open; paint();
+ stat.textContent = 'ขณะนี้เปิดถึงคาบ ' + st.open +
+ (st.src === 'net' ? '' : ' (อ่านจากค่าที่จำไว้ ยังไม่ได้เชื่อมต่อ)');
+ });
+ } else {
+ stat.textContent = 'ยังไม่ได้ตั้งค่า Firebase — ใช้รหัสสำรองด้านล่างแทนได้';
+ }
+})();
+</script>
+<script>
+/* ---------- ประตูรหัสผ่านสำหรับครู ----------
+   เก็บเป็นลายนิ้วมือ SHA-256 ไม่ใช่รหัสดิบ เปิดดูซอร์สจึงไม่เห็นรหัส
+   เป็นด่านกันนักเรียนที่บังเอิญเจอลิงก์ ไม่ใช่ระบบความปลอดภัยระดับสูง
+   ถ้าต้องการของจริงต้องใช้ Firebase Authentication */
+(function(){
+  var HASH = '9cbbdd6cbd5335f528ec9f858ee4ddd727186dca99e33f8fc3273d39681d54a8';
+  var g  = document.getElementById('gate');
+  var pw = document.getElementById('gate-pw');
+  var er = document.getElementById('gate-err');
+  var btn = document.getElementById('gate-go');
+  if(!g) return;
+
+  function sha256(txt){
+    if(!(window.crypto && crypto.subtle)) return Promise.resolve(null);
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt))
+      .then(function(buf){
+        return Array.prototype.map.call(new Uint8Array(buf), function(b){
+          return ('0' + b.toString(16)).slice(-2);
+        }).join('');
+      });
+  }
+
+  function enter(){
+    try { sessionStorage.setItem('combi-teacher','ok'); } catch(e){}
+    document.documentElement.className += ' authed';
+    if(typeof load === 'function' && fbOn()) load();
+  }
+
+  var tries = 0;
+  function go(){
+    var v = (pw.value || '').trim().toLowerCase();
+    if(!v){ er.textContent = 'กรอกรหัสผ่านก่อน'; return; }
+    btn.disabled = true;
+    sha256(v).then(function(h){
+      btn.disabled = false;
+      if(h === null){
+        er.textContent = 'เบราว์เซอร์นี้ตรวจรหัสผ่านไม่ได้ ให้เปิดหน้านี้ผ่าน https หรือใช้เบราว์เซอร์รุ่นใหม่';
+        return;
+      }
+      if(h === HASH){ er.textContent=''; pw.value=''; enter(); return; }
+      tries++;
+      er.textContent = tries >= 3 ? 'รหัสผ่านไม่ถูกต้อง — ถามครูผู้สอน' : 'รหัสผ่านไม่ถูกต้อง';
+      pw.value=''; pw.focus();
+    });
+  }
+
+  btn.addEventListener('click', go);
+  pw.addEventListener('keydown', function(ev){ if(ev.key === 'Enter') go(); });
+
+  var so = document.getElementById('signout');
+  if(so) so.addEventListener('click', function(){
+    try { sessionStorage.removeItem('combi-teacher'); } catch(e){}
+    location.reload();
+  });
+
+  if(document.documentElement.className.indexOf('authed') < 0){
+    setTimeout(function(){ pw.focus(); }, 150);
+  }
+})();
 </script>
 </body>
 </html>
