@@ -92,6 +92,17 @@ code{background:rgba(255,255,255,.08);border-radius:5px;padding:1px 6px;font-siz
  font-size:12.5px;color:var(--mut);line-height:1.9}
 .codes b{font-family:'Space Grotesk',sans-serif;color:var(--txt);letter-spacing:1.5px}
 .codes .cg{display:inline-block;margin-right:14px;white-space:nowrap}
+.codes .cd-hd{margin-bottom:5px}
+.codes .cd-in{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.codes .cd-in input{width:155px;padding:7px 11px;border-radius:9px;
+ border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:var(--txt);
+ font:600 13px/1.4 Sarabun,sans-serif;letter-spacing:2px}
+.codes .cd-in input:focus{outline:0;border-color:var(--a1)}
+.codes .cd-btn{padding:7px 14px;border-radius:9px;border:1px solid rgba(255,255,255,.18);
+ background:rgba(255,255,255,.07);color:var(--txt);font:600 12.5px/1.4 Sarabun,sans-serif;cursor:pointer}
+.codes .cd-btn:hover{background:rgba(255,255,255,.14)}
+.codes .cd-err{color:var(--bad);font-size:12.5px}
+.codes .cd-warn{margin-top:7px;font-size:11.5px;color:var(--gold)}
 
 /* ---------- กล่องยืนยันในหน้าเว็บ ----------
    ไม่ใช้ confirm() ของเบราว์เซอร์ เพราะถูกบล็อกในเว็บวิวและหน้าต่างพรีวิวบางตัว */
@@ -501,11 +512,27 @@ function csvAll(){
 
 /* ---------- เริ่มทำงาน ---------- */
 $('room').value = FB.room;
+/* ตั้งต้นให้เลือกคาบไว้เสมอ ไม่เอา ทุกคาบ เป็นค่าตั้งต้น
+   ลำดับ : ค่าที่ครูเลือกค้างไว้ → คาบที่กำลังเปิดให้นักเรียนเล่น → คาบ 1 */
+var CLSKEY = 'combi-teacher-cls';
+(function initCls(){
+ var v = '';
+ try { v = localStorage.getItem(CLSKEY) || ''; } catch(e){}
+ /* อ่านระดับปลดล็อกจาก localStorage ตรง ๆ เพราะ lock.js ถูกโหลดทีหลังสคริปต์ก้อนนี้ */
+ if(!v){
+  try {
+   var o = parseInt(localStorage.getItem('combi-unlock-cache'), 10);
+   if(o >= 1 && o <= 8) v = String(o);
+  } catch(e){}
+ }
+ $('cls').value = v || '1';
+})();
 $('setup').style.display = fbOn() ? 'none' : 'block';
 updateCutUI();
 $('reload').addEventListener('click', load);
 $('csv').addEventListener('click', csvAll);
 $('cls').addEventListener('change', function(){
+ try { localStorage.setItem(CLSKEY, $('cls').value); } catch(e){}
  render();
  if(fbOn() && !demoMode){ load(); autoRefresh(); }
 });
@@ -588,9 +615,53 @@ if(fbOn()){
  row.appendChild(b);
  })(i);
  }
- var out = [];
- for(var k = 2; k <= L.TOTAL; k++) out.push('<span class="cg">คาบ ' + k + ' <b>' + L.codeFor(k) + '</b></span>');
- codes.innerHTML = '<div style="margin-bottom:5px">รหัสสำรองกรณีเน็ตล่ม — บอกรหัสให้นักเรียนพิมพ์เองที่หน้าเลือกตอน</div>' + out.join('');
+ paintCodes();
+ }
+
+ /* ---------- รหัสสำรอง ซ่อนไว้หลังรหัสผ่านครู กันนักเรียนถ่ายรูปจากจอ ---------- */
+ /* SHA-256 ของรหัสผ่าน ไม่ได้เก็บตัวรหัสจริงไว้ในไฟล์ — วิธีเดียวกับรหัสผ่านหน้านี้ */
+ var CODE_PASS = '9cbbdd6cbd5335f528ec9f858ee4ddd727186dca99e33f8fc3273d39681d54a8';
+ /* แฮชสำรอง ใช้เมื่อเปิดไฟล์ตรงแบบ file:// ที่ crypto.subtle ใช้ไม่ได้ */
+ var CODE_PASS2 = '5vvrcz';
+ var CODE_SHOW_MS = 60000;   /* เปิดแล้วซ่อนเองใน 1 นาที กันค้างบนจอโปรเจกเตอร์ */
+ var codeOpen = false, codeTimer = null;
+ function hsh(t){ var x = 5381, i; for(i = 0; i < t.length; i++){ x = ((x << 5) + x + t.charCodeAt(i)) | 0; } return (x >>> 0).toString(36); }
+ function sha(t){
+  if(!(window.crypto && crypto.subtle)) return Promise.resolve(null);
+  return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function(b){
+   return Array.prototype.map.call(new Uint8Array(b), function(x){ return ('0' + x.toString(16)).slice(-2); }).join('');
+  }).catch(function(){ return null; });
+ }
+ function hideCodes(){ codeOpen = false; if(codeTimer){ clearTimeout(codeTimer); codeTimer = null; } paintCodes(); }
+ function showCodes(){ codeOpen = true; if(codeTimer) clearTimeout(codeTimer); codeTimer = setTimeout(hideCodes, CODE_SHOW_MS); paintCodes(); }
+ function paintCodes(){
+  var hd = '<div class="cd-hd">รหัสสำรองกรณีเน็ตล่ม';
+  if(codeOpen){
+   var out = [];
+   for(var k = 2; k <= L.TOTAL; k++) out.push('<span class="cg">คาบ ' + k + ' <b>' + L.codeFor(k) + '</b></span>');
+   codes.innerHTML = hd + ' — บอกรหัสให้นักเรียนพิมพ์เองที่หน้าเลือกตอน'
+    + ' <button type="button" class="cd-btn" id="cd-hide">ซ่อน</button></div>'
+    + out.join('')
+    + '<div class="cd-warn">จะซ่อนเองใน 1 นาที อย่าค้างไว้บนจอ</div>';
+   document.getElementById('cd-hide').addEventListener('click', hideCodes);
+   return;
+  }
+  codes.innerHTML = hd + ' — ซ่อนไว้ ไม่ให้นักเรียนถ่ายรูปจากจอไปได้</div>'
+   + '<div class="cd-in"><input id="cd-pw" type="password" placeholder="รหัสผ่านครู" autocomplete="off">'
+   + '<button type="button" class="cd-btn" id="cd-go">แสดงรหัส</button>'
+   + '<span class="cd-err" id="cd-err"></span></div>';
+  var pw = document.getElementById('cd-pw');
+  function go(){
+   var v = (pw.value || '').replace(/\s/g, '').toLowerCase();
+   if(!v) return;
+   sha(v).then(function(h){
+    if(h === CODE_PASS || (h === null && hsh(v) === CODE_PASS2)){ showCodes(); return; }
+    var e = document.getElementById('cd-err'); if(e) e.textContent = 'รหัสผ่านไม่ถูกต้อง';
+    pw.value = ''; pw.focus();
+   });
+  }
+  document.getElementById('cd-go').addEventListener('click', go);
+  pw.addEventListener('keydown', function(ev){ if(ev.key === 'Enter') go(); });
  }
 
  function apply(n){
