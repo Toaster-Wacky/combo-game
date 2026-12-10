@@ -244,6 +244,20 @@ body::before{content:'';position:fixed;inset:0;background:rgba(242,239,230,.86);
 @keyframes fly{0%{opacity:0;transform:translateY(6px) scale(.85)}25%{opacity:1;transform:translateY(-6px) scale(1.1)}100%{opacity:0;transform:translateY(-46px) scale(1)}}
 .conf{position:fixed;top:-14px;width:9px;height:14px;z-index:305;pointer-events:none;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(680deg);opacity:.15}}
+
+/* ---------- ทบทวนเหตุผล ---------- */
+.rv-item{border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin-bottom:11px;background:#fbfaf7}
+.rv-q{font-weight:700;font-size:14.5px;color:#15171c;line-height:1.5;margin-bottom:8px}
+.rv-lab{font:700 11px/1 'Space Grotesk',sans-serif;letter-spacing:1.1px;text-transform:uppercase;
+ color:#8d8a7e;margin:10px 0 5px}
+.rv-ok{background:#e7f3ea;border-left:3px solid var(--ok);border-radius:9px;padding:9px 11px;
+ font-size:13.5px;line-height:1.6;color:#23402e}
+.rv-no{background:#f1eee7;border-left:3px solid #cdc7b8;border-radius:9px;padding:8px 11px;
+ font-size:13px;line-height:1.55;color:#6d6a61;margin-bottom:6px}
+.rv-zone{display:inline-block;border-radius:999px;padding:4px 11px;font:700 12px/1 Sarabun,sans-serif;color:#fff}
+.rv-calc{margin-top:9px;font-family:monospace;font-size:13px;color:#2f3038;background:#efeadf;
+ border-radius:8px;padding:8px 10px}
+.card.done{cursor:pointer}
 </style>
 </head>
 <body>
@@ -353,6 +367,10 @@ body::before{content:'';position:fixed;inset:0;background:rgba(242,239,230,.86);
 
 <div class="mask" id="m-sum">
  <div class="sheet" id="sum-body"></div>
+</div>
+
+<div class="mask" id="m-rev">
+ <div class="sheet" id="rev-body"></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -758,7 +776,9 @@ function renderPool(){
  d.setAttribute('data-id', id);
  if(has(S.placed,id)){
  d.className = 'card done';
- d.innerHTML = '<span class="tag ok">✓ เสร็จแล้ว</span><div class="c-txt">' + q.text + '</div>';
+ d.innerHTML = '<span class="tag ok">✓ เสร็จแล้ว</span><div class="c-txt">' + q.text +
+    '</div><div class="c-hint">แตะเพื่อทบทวนเหตุผล</div>';
+   d.addEventListener('click', function(){ openReview(id); });
  } else if(has(S.reason,id)){
  d.className = 'card ready' + (sel === id ? ' sel' : '');
  d.innerHTML = '<span class="tag go">พร้อมวาง</span><div class="c-txt">' + q.text +
@@ -1348,6 +1368,43 @@ function openSummary(finished){
  openMask('m-sum');
 }
 
+
+/* ---------- ทบทวนเหตุผล ----------
+   เปิดดูเหตุผลที่ถูกต้องย้อนหลังได้ หลังจากตอบไปแล้ว
+   - แตะการ์ดที่ทำเสร็จ = ทบทวนเฉพาะข้อนั้น
+   - ปุ่ม "ทบทวน" บนแถบคะแนน = ดูรวมทุกข้อ (เปิดเมื่อทำครบ หรือครูเปิดคาบถัดไปแล้ว) */
+function zoneOf(k){ for(var i=0;i<ZONES.length;i++){ if(ZONES[i].k === k) return ZONES[i]; } return null; }
+function revCard(q, full){
+ if(!q) return '';
+ var z = zoneOf(q.type), h = '<div class="rv-item">';
+ h += '<div class="rv-q">' + q.text + '</div>';
+ if(z) h += '<span class="rv-zone" style="background:' + z.c + '">' + (z.short || z.t) + '</span>';
+ h += '<div class="rv-lab">เหตุผลที่ถูกต้อง</div>';
+ h += '<div class="rv-ok">' + stripLetter(q.reasons[q.correct]) + '</div>';
+ if(full){
+  var other = [];
+  q.reasons.forEach(function(r, i){ if(i !== q.correct) other.push(stripLetter(r)); });
+  if(other.length){
+   h += '<div class="rv-lab">ตัวเลือกที่ไม่ใช่</div>';
+   other.forEach(function(r){ h += '<div class="rv-no">' + r + '</div>'; });
+  }
+ }
+ if(q.theory){
+  h += '<div class="rv-calc">วิธีคิด   ' + q.theory + (q.ans != null ? '   =   ' + q.ans : '') + '</div>';
+ } else if(q.ans != null){
+  h += '<div class="rv-calc">คำตอบ   ' + q.ans + '</div>';
+ }
+ if(full && q.hint){ h += '<div class="rv-lab">วิธีสังเกต</div><div class="rv-no">' + q.hint + '</div>'; }
+ return h + '</div>';
+}
+function openReview(id){
+ var q = byId(id); if(!q) return;
+ $('rev-body').innerHTML =
+  '<h3>ทบทวนข้อนี้</h3>' + revCard(q, true) +
+  '<div class="m-btns"><button class="btn go" id="rev-x">ปิด</button></div>';
+ $('rev-x').addEventListener('click', function(){ closeMask('m-rev'); });
+ openMask('m-rev');
+}
 /* ---------- fx ---------- */
 var tTimer = null;
 function toast(msg, kind){
